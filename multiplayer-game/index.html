@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Neon Pact: Rift Runners</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="app-shell">
+    <section id="loadingScreen" class="overlay active" aria-live="polite">
+      <h1>Neon Pact: Rift Runners</h1>
+      <p>Synchronizing timelines…</p>
+      <div class="spinner" aria-hidden="true"></div>
+    </section>
+
+    <section id="lobbyScreen" class="overlay" aria-labelledby="lobbyTitle">
+      <div class="panel glass">
+        <h2 id="lobbyTitle">Lobby</h2>
+        <p class="story-blurb">In the shattered city of Lumina Drift, grav-engineer Kael and pulse-mage Nyra must seal dimensional tears before the Null Warden turns every district into static. Play co-op campaign, PvP duel, or survival.</p>
+        <label>Player Name
+          <input id="playerNameInput" maxlength="16" placeholder="Enter name" value="Player" />
+        </label>
+        <label>Room Code
+          <input id="roomCodeInput" maxlength="6" placeholder="ABC123" />
+        </label>
+        <div class="button-row">
+          <button id="createRoomBtn" class="btn">Create Room</button>
+          <button id="joinRoomBtn" class="btn">Join Room</button>
+        </div>
+        <label>Game Mode
+          <select id="modeSelect">
+            <option value="coop">Co-op Story</option>
+            <option value="pvp">1v1 PvP</option>
+            <option value="survival">Survival</option>
+          </select>
+        </label>
+        <button id="startGameBtn" class="btn neon">Start Match</button>
+        <p id="lobbyStatus">Not connected</p>
+      </div>
+    </section>
+
+    <section id="hud" class="hud" aria-label="game HUD">
+      <div class="hud-card glass">
+        <p id="playerOneName">P1</p>
+        <div class="health-wrap"><div id="playerOneHealth" class="health-fill"></div></div>
+      </div>
+      <div class="hud-card glass">
+        <p id="playerTwoName">P2</p>
+        <div class="health-wrap"><div id="playerTwoHealth" class="health-fill second"></div></div>
+      </div>
+      <div class="hud-card glass compact">
+        <p>Ping: <span id="pingValue">--</span> ms</p>
+        <p>FPS: <span id="fpsValue">0</span></p>
+      </div>
+    </section>
+
+    <canvas id="gameCanvas" aria-label="game canvas"></canvas>
+
+    <section id="gameOverScreen" class="overlay" aria-live="assertive">
+      <div class="panel glass">
+        <h2 id="gameOverTitle">Game Over</h2>
+        <p id="gameOverMessage"></p>
+        <button id="returnLobbyBtn" class="btn">Return to Lobby</button>
+      </div>
+    </section>
+  </main>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script type="module" src="/client/game.js"></script>
+</body>
+</html>
