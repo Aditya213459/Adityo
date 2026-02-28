@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GLITCH</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="scanlines"></div>
+  <main class="app">
+    <header>
+      <h1>GLITCH</h1>
+      <p class="subtitle">Trust is a UI bug.</p>
+    </header>
+
+    <section id="lobby" class="panel">
+      <h2>Room</h2>
+      <div class="row">
+        <input id="nameInput" placeholder="Your codename" maxlength="24" />
+      </div>
+      <div class="row">
+        <button id="createBtn">Create Room</button>
+        <input id="codeInput" placeholder="ROOM" maxlength="5" />
+        <button id="joinBtn">Join</button>
+      </div>
+      <p id="roomInfo">No room connected.</p>
+      <button id="startRoundBtn" disabled>Start Round</button>
+    </section>
+
+    <section class="panel game-panel">
+      <div class="phase">
+        <span>Phase:</span>
+        <strong id="phaseLabel">Lobby</strong>
+      </div>
+      <div id="statusText" class="status">Waiting for players...</div>
+
+      <div id="gridWrapper" class="grid-wrapper">
+        <div id="grid" class="grid"></div>
+      </div>
+
+      <div class="controls">
+        <button id="confirmBtn" disabled>Tap to Confirm</button>
+        <button id="sabotageBtn" disabled>Trigger Sabotage</button>
+      </div>
+
+      <div id="votePanel" class="vote-panel hidden">
+        <h3>Vote the Glitch</h3>
+        <div id="voteButtons"></div>
+      </div>
+    </section>
+
+    <section class="panel roster">
+      <h2>Roster</h2>
+      <ul id="players"></ul>
+      <p id="roleLabel">Role: Unknown</p>
+    </section>
+  </main>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="client.js"></script>
+</body>
+</html>
